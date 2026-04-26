@@ -1,0 +1,29 @@
+# docker-compose.yml — convenient way to run on Windows / Docker Desktop.
+#
+# Usage on Windows PowerShell:
+#   docker compose build
+#   docker compose run --rm agent subscribe add you@example.com
+#   docker compose run --rm agent run --dry-run
+#   docker compose up -d                 # start the scheduled service
+#   docker compose logs -f agent         # watch output
+#
+# Provide secrets via a .env file in the project root (see .env.example).
+
+services:
+  agent:
+    build: .
+    image: security-news-agent:latest
+    container_name: security-news-agent
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Europe/London}
+      # Optional credentials — only the ones for your chosen provider matter.
+      - SECURITY_AGENT_SMTP_PASSWORD
+      - SECURITY_AGENT_SENDGRID_API_KEY
+      - SECURITY_AGENT_MAILGUN_API_KEY
+    volumes:
+      # Bind-mount config so edits on the host are picked up without rebuilds.
+      - ./config:/app/config
+    env_file:
+      - path: .env
+        required: false

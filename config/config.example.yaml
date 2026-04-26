@@ -1,0 +1,77 @@
+# Security News Agent — Configuration
+# Copy this file to config.yaml and edit values to match your environment.
+
+# RSS feeds to monitor. Add or remove freely.
+feeds:
+  - name: "Krebs on Security"
+    url: "https://krebsonsecurity.com/feed/"
+  - name: "BleepingComputer"
+    url: "https://www.bleepingcomputer.com/feed/"
+  - name: "The Hacker News"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+  - name: "Dark Reading"
+    url: "https://www.darkreading.com/rss.xml"
+  - name: "SecurityWeek"
+    url: "https://www.securityweek.com/feed/"
+  - name: "CISA Alerts"
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  - name: "Schneier on Security"
+    url: "https://www.schneier.com/feed/atom/"
+  - name: "Threatpost"
+    url: "https://threatpost.com/feed/"
+
+# How far back to look for stories (in hours)
+lookback_hours: 24
+
+# Maximum stories to include in the email
+max_stories: 25
+
+# Email digest settings
+digest:
+  subject_prefix: "[IT Security Digest]"
+  # Timezone used for the date shown in subject and body (IANA name)
+  timezone: "Europe/London"
+
+# Email transport configuration. Pick ONE provider and fill in its block.
+# Supported providers: smtp_generic, gmail, office365, sendgrid, mailgun
+email:
+  provider: "smtp_generic"
+
+  smtp_generic:
+    host: "smtp.example.com"
+    port: 587
+    use_tls: true
+    username: "user@example.com"
+    # Prefer the SECURITY_AGENT_SMTP_PASSWORD env var instead of writing
+    # the password here. Env var always overrides this value if set.
+    password: ""
+    from_address: "security-digest@example.com"
+    from_name: "IT Security Digest"
+
+  gmail:
+    # Use a Google App Password, NOT your normal password.
+    # https://support.google.com/accounts/answer/185833
+    username: "you@gmail.com"
+    password: ""           # or set SECURITY_AGENT_SMTP_PASSWORD
+    from_address: "you@gmail.com"
+    from_name: "IT Security Digest"
+
+  office365:
+    username: "you@yourdomain.com"
+    password: ""           # or set SECURITY_AGENT_SMTP_PASSWORD
+    from_address: "you@yourdomain.com"
+    from_name: "IT Security Digest"
+
+  sendgrid:
+    # API key — prefer SECURITY_AGENT_SENDGRID_API_KEY env var.
+    api_key: ""
+    from_address: "security-digest@yourdomain.com"
+    from_name: "IT Security Digest"
+
+  mailgun:
+    # API key — prefer SECURITY_AGENT_MAILGUN_API_KEY env var.
+    api_key: ""
+    domain: "mg.yourdomain.com"
+    region: "us"           # "us" or "eu"
+    from_address: "security-digest@yourdomain.com"
+    from_name: "IT Security Digest"

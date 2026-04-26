@@ -1,0 +1,5 @@
+# Run the digest every day at 08:00 in the container's TZ.
+# Format: minute hour day-of-month month day-of-week command
+# Env vars from the running container are written to /etc/environment by
+# the entrypoint so cron can see them.
+0 8 * * * root . /etc/environment; cd /app && /usr/local/bin/python -m src.agent run >> /var/log/cron.log 2>&1

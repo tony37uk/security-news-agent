@@ -1,0 +1,1 @@
+"""Security news digest agent."""
